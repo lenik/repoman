@@ -101,7 +101,7 @@ RPM 적용 옵션(기본 BaseOS만):
 .BR getbar (1)
 로 각 미러에서 메타데이터를 병렬 다운로드하고 점수순으로 출력한다. 각 테스트는
 프로브 URL에
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
 를 실행한다. 점수는 3 MiB 기준 파일의 유효 바이트/초:
 .RI ref / ( offset + ref/bps ) .
 연결 지연은 빠른 미러에서 더 크게, 전송 자체가 느리면 영향이 작다.

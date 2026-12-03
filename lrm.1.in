@@ -166,18 +166,28 @@ Ping each mirror host in parallel and print mirrors sorted by latency and
 packet loss (default count 3, timeout 2 seconds).
 .TP
 .BR bwtest " [" \-\-ref " " BYTES "]"
-Download a repository metadata file from each mirror in parallel using
+Download a multi-MiB repository object from each mirror in parallel using
 .BR getbar (1)
-and print mirrors sorted by score. Each test runs
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
-on the mirror probe URL. Score is the effective bytes per second to download a
-3 MiB reference file:
+and print mirrors sorted by score (Debian/Ubuntu:
+.IR dists/SUITE/main/binary-ARCH/Packages.gz ;
+RPM:
+.IR images/pxeboot/vmlinuz ;
+Arch:
+.IR core.db.tar.gz ).
+Each test runs
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
+so the sample lasts up to 5 seconds or 8 MiB and reflects sustained throughput,
+not a tiny
+.I Release
+burst. Score is the effective bytes per second to download a 3 MiB reference
+file:
 .RI ref / ( offset + ref/bps ) ,
 so connection delay matters more for fast mirrors and less when the transfer
 itself is slow. A declining linear fit
 .RI ( \-p
 slope) reduces the score if throughput drops before the reference size is
-reached. Override the reference size with
+reached. Samples smaller than 512 KiB are down-weighted. Override the reference
+size with
 .BR \-\-ref
 or
 .IR LRM_BWTEST_REF_BYTES .

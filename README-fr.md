@@ -16,7 +16,7 @@ Les miroirs sont définis sous `$XDG_CONFIG_HOME/repoman/lrm/`. Au premier lance
 des valeurs par défaut sont créées pour la famille détectée (Debian, RPM ou Arch).
 
 Les tests de bande passante utilisent [getbar](https://github.com/lenik/getbar) avec
-`-c -d2 -p1 -w3 -s30m -i.1 -q` par défaut. Voir `lrm(1)` pour les détails.
+`-c -d2 -p1 -w5 -s8m -i.1 -q` par défaut. Voir `lrm(1)` pour les détails.
 
 ## Arborescence
 

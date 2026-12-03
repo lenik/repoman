@@ -97,8 +97,10 @@ _rpm_append_repo() {
     } >>"$outpath"
 }
 
-mirror_probe_url() {
+# $1=base  $2=leaf under …/os/ (repodata/repomd.xml or images/pxeboot/vmlinuz)
+_rpm_os_probe_url() {
     local base="${1%/}"
+    local leaf="$2"
     local releasever="${LRM_RELEASEVER:-$(detect_rpm_releasever)}"
     local basearch="${LRM_ARCH:-$(detect_rpm_basearch)}"
     local profile vault_dir
@@ -106,45 +108,54 @@ mirror_probe_url() {
 
     case "$profile" in
     fedora)
-        printf '%s/releases/%s/Everything/%s/os/repodata/repomd.xml\n' \
-            "$base" "$releasever" "$basearch"
+        printf '%s/releases/%s/Everything/%s/os/%s\n' \
+            "$base" "$releasever" "$basearch" "$leaf"
         ;;
     openeuler)
-        printf '%s/openEuler-%s-LTS/OS/%s/repodata/repomd.xml\n' \
-            "$base" "$releasever" "$basearch"
+        printf '%s/openEuler-%s-LTS/OS/%s/%s\n' \
+            "$base" "$releasever" "$basearch" "$leaf"
         ;;
     centos)
         if centos_release_vault "${LRM_RELEASEVER:-$(detect_rpm_releasever)}"; then
             vault_dir="$(centos_vault_release_dir "${LRM_RELEASEVER:-$(detect_rpm_releasever)}")"
             case "${vault_dir%%.*}" in
             8)
-                printf '%s/%s/BaseOS/%s/os/repodata/repomd.xml\n' \
-                    "$base" "$vault_dir" "$basearch"
+                printf '%s/%s/BaseOS/%s/os/%s\n' \
+                    "$base" "$vault_dir" "$basearch" "$leaf"
                 ;;
             *)
                 # CentOS 5–7 vault layout: …/<rel>/os/$arch/
-                printf '%s/%s/os/%s/repodata/repomd.xml\n' \
-                    "$base" "$vault_dir" "$basearch"
+                printf '%s/%s/os/%s/%s\n' \
+                    "$base" "$vault_dir" "$basearch" "$leaf"
                 ;;
             esac
         else
-            printf '%s/%s-stream/BaseOS/%s/os/repodata/repomd.xml\n' \
-                "$base" "${releasever%%.*}" "$basearch"
+            printf '%s/%s-stream/BaseOS/%s/os/%s\n' \
+                "$base" "${releasever%%.*}" "$basearch" "$leaf"
         fi
         ;;
     ol)
-        printf '%s/OL%s/%s/baseos/%s/repodata/repomd.xml\n' \
-            "$base" "$releasever" "$releasever" "$basearch"
+        printf '%s/OL%s/%s/baseos/%s/%s\n' \
+            "$base" "$releasever" "$releasever" "$basearch" "$leaf"
         ;;
     alinux)
-        printf '%s/alinux/%s/os/%s/repodata/repomd.xml\n' \
-            "$base" "$releasever" "$basearch"
+        printf '%s/alinux/%s/os/%s/%s\n' \
+            "$base" "$releasever" "$basearch" "$leaf"
         ;;
     *)
-        printf '%s/%s/BaseOS/%s/os/repodata/repomd.xml\n' \
-            "$base" "$releasever" "$basearch"
+        printf '%s/%s/BaseOS/%s/os/%s\n' \
+            "$base" "$releasever" "$basearch" "$leaf"
         ;;
     esac
+}
+
+mirror_probe_url() {
+    _rpm_os_probe_url "$1" "repodata/repomd.xml"
+}
+
+# ~10 MiB kernel image — repomd.xml alone only measures a short metadata burst.
+mirror_bw_probe_url() {
+    _rpm_os_probe_url "$1" "images/pxeboot/vmlinuz"
 }
 
 render_mirror_config() {

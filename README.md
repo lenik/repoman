@@ -16,7 +16,7 @@ Mirror definitions live under `$XDG_CONFIG_HOME/repoman/lrm/`. On first run,
 built-in defaults are seeded for the detected distro family (Debian, RPM, or Arch).
 
 Bandwidth tests use [getbar](https://github.com/lenik/getbar) with
-`-c -d2 -p1 -w3 -s30m -i.1 -q` by default. See `lrm(1)` for full command
+`-c -d2 -p1 -w5 -s8m -i.1 -q` by default. See `lrm(1)` for full command
 reference and scoring details.
 
 ## `drm`

@@ -16,7 +16,7 @@ lrm bwsel
 gieo mirror mặc định cho họ phân phối được nhận diện (Debian, RPM hoặc Arch).
 
 Kiểm tra băng thông dùng [getbar](https://github.com/lenik/getbar) mặc định
-`-c -d2 -p1 -w3 -s30m -i.1 -q`. Xem `lrm(1)` để biết chi tiết.
+`-c -d2 -p1 -w5 -s8m -i.1 -q`. Xem `lrm(1)` để biết chi tiết.
 
 ## Cấu trúc kho
 

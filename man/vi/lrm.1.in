@@ -103,7 +103,7 @@ Ping song song từng host mirror, sắp xếp theo độ trễ và mất gói
 Tải metadata từ mỗi mirror song song bằng
 .BR getbar (1)
 và in theo điểm. Mỗi lần chạy
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
 trên URL thăm dò.
 Điểm là byte/giây hiệu dụng cho tệp tham chiếu 3 MiB:
 .RI ref / ( offset + ref/bps ) ,

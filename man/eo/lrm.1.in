@@ -105,7 +105,7 @@ Pingas ĉiun spegulan gastiganton paralele kaj ordigas laŭ latenco kaj paketper
 Elŝutas metadatenaron de ĉiu spegulo paralele per
 .BR getbar (1)
 kaj ordigas laŭ poentaro. Ĉiu testo rulas
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
 sur la sondada URL.
 Poentaro estas efektiva bajtoj/sekundo por 3 MiB-referenca dosiero:
 .RI ref / ( offset + ref/bps ) ;

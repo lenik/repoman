@@ -16,7 +16,7 @@ lrm bwsel
 감지된 배포판 계열(Debian, RPM, Arch)에 맞는 기본 미러가 시드됩니다.
 
 대역폭 테스트는 기본적으로 [getbar](https://github.com/lenik/getbar)를
-`-c -d2 -p1 -w3 -s30m -i.1 -q`로 사용합니다. 자세한 내용은 `lrm(1)` 참조.
+`-c -d2 -p1 -w5 -s8m -i.1 -q`로 사용합니다. 자세한 내용은 `lrm(1)` 참조.
 
 ## 저장소 구조
 

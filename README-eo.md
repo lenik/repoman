@@ -16,7 +16,7 @@ Spegulaj difinoj estas sub `$XDG_CONFIG_HOME/repoman/lrm/`. Je la unua rulo
 defaŭltaj speguloj estas kreitaj por la detektita familio (Debian, RPM aŭ Arch).
 
 Bandwidth-testoj uzas [getbar](https://github.com/lenik/getbar) defaŭlte kun
-`-c -d2 -p1 -w3 -s30m -i.1 -q`. Detaloj en `lrm(1)`.
+`-c -d2 -p1 -w5 -s8m -i.1 -q`. Detaloj en `lrm(1)`.
 
 ## Arbo-strukturo
 

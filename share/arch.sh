@@ -7,6 +7,12 @@ mirror_probe_url() {
     printf '%s/core/os/x86_64/core.db\n' "$base"
 }
 
+# Packed sync DB is multi-MiB; bare core.db is often a tiny stub.
+mirror_bw_probe_url() {
+    local base="${1%/}"
+    printf '%s/core/os/x86_64/core.db.tar.gz\n' "$base"
+}
+
 render_mirror_config() {
     local url="${1%/}"
     local outpath="$2"

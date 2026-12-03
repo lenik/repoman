@@ -105,7 +105,7 @@ Pingt jeden Spiegel-Host parallel und sortiert nach Latenz und Paketverlust
 Lädt Metadaten von jedem Spiegel parallel mit
 .BR getbar (1)
 herunter und sortiert nach Score. Jeder Test führt
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
 auf der Sondier-URL aus.
 Der Score ist die effektive Byte/s-Rate für eine 3-MiB-Referenzdatei:
 .RI ref / ( offset + ref/bps ) ;

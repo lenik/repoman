@@ -58,10 +58,40 @@ debian_security_mirror_url() {
     printf '%s/debian-security\n' "$url"
 }
 
+debian_dpkg_arch() {
+    if [[ -n "${LRM_DEB_ARCH:-}" ]]; then
+        printf '%s\n' "$LRM_DEB_ARCH"
+        return 0
+    fi
+    if command -v dpkg >/dev/null 2>&1; then
+        dpkg --print-architecture
+        return 0
+    fi
+    case "$(uname -m)" in
+    x86_64|amd64) printf 'amd64\n' ;;
+    aarch64|arm64) printf 'arm64\n' ;;
+    armv7*|armhf) printf 'armhf\n' ;;
+    i386|i686) printf 'i386\n' ;;
+    ppc64le) printf 'ppc64el\n' ;;
+    s390x) printf 's390x\n' ;;
+    riscv64) printf 'riscv64\n' ;;
+    *) printf 'amd64\n' ;;
+    esac
+}
+
 mirror_probe_url() {
     local base="${1%/}"
     local suite="${LRM_SUITE:-$(detect_debian_suite)}"
     printf '%s/dists/%s/Release\n' "$base" "$suite"
+}
+
+# Multi-MiB index — short Release downloads only measure TCP/CDN burst, not apt throughput.
+mirror_bw_probe_url() {
+    local base="${1%/}"
+    local suite="${LRM_SUITE:-$(detect_debian_suite)}"
+    local arch
+    arch="$(debian_dpkg_arch)"
+    printf '%s/dists/%s/main/binary-%s/Packages.gz\n' "$base" "$suite" "$arch"
 }
 
 lrm_debian_apply_defaults() {
@@ -221,12 +251,6 @@ parse_sel_opts() {
     export LRM_CONFIG_ONLY LRM_SUITE LRM_DEB_SRC LRM_DEB_UPDATES LRM_DEB_BACKPORTS
     export LRM_DEB_SECURITY LRM_DEB_COMPONENTS PING_COUNT PING_TIMEOUT
     export BWTEST_REF_BYTES
-}
-
-mirror_probe_url() {
-    local base="${1%/}"
-    local suite="${LRM_SUITE:-$(detect_debian_suite)}"
-    printf '%s/dists/%s/Release\n' "$base" "$suite"
 }
 
 _render_debian_stanza() {

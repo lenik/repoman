@@ -16,7 +16,7 @@ lrm bwsel
 發行版族（Debian、RPM 或 Arch）寫入內建預設鏡像。
 
 頻寬測試預設使用 [getbar](https://github.com/lenik/getbar)，參數為
-`-c -d2 -p1 -w3 -s30m -i.1 -q`。完整說明與評分演算法見 `lrm(1)`。
+`-c -d2 -p1 -w5 -s8m -i.1 -q`。完整說明與評分演算法見 `lrm(1)`。
 
 ## 倉庫結構
 

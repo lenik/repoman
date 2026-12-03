@@ -1,3 +1,13 @@
+repoman (1.5.1) testing; urgency=medium
+
+  * bwtest: probe multi-MiB objects (Debian Packages.gz, RPM pxeboot
+    vmlinuz, Arch core.db.tar.gz) instead of tiny Release/repomd files so
+    scores track sustained mirror throughput rather than TCP/CDN bursts.
+  * Default getbar window/size caps: -w5 -s8m; down-weight samples under
+    512 KiB.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Thu, 03 Dec 2026 16:40:00 +0800
+
 repoman (1.5.0) testing; urgency=medium
 
   * Add openSUSE/SLES (zypper) family: detect opensuse, leap, tumbleweed,

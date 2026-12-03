@@ -104,7 +104,7 @@ Esegue ping paralleli a ogni host mirror e ordina per latenza e perdita pacchett
 Scarica metadati da ogni mirror in parallelo con
 .BR getbar (1)
 e ordina per punteggio. Ogni test esegue
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
 sull'URL di sonda.
 Il punteggio è il byte/s effettivo per un file di riferimento da 3 MiB:
 .RI ref / ( offset + ref/bps ) ;

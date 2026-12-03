@@ -97,12 +97,20 @@ RPM 应用选项（默认仅 BaseOS）：
 .BR bwtest " [" \-\-ref " " BYTES "]"
 使用
 .BR getbar (1)
-并行从各镜像下载元数据文件并按得分排序。默认对探测 URL 运行
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"。
+并行从各镜像下载数兆字节级对象并按得分排序（Debian/Ubuntu 为
+.IR Packages.gz ，
+RPM 为
+.IR vmlinuz ，
+Arch 为
+.IR core.db.tar.gz ）。
+默认运行
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"，
+最长采样 5 秒或 8 MiB，以反映持续吞吐而非小文件突发。
 得分按 3 MiB 参考文件的等效字节/秒计算：
 .RI ref / ( offset + ref/bps ) ，
 连接延迟对快镜像影响更大，对慢速传输本身影响较小。
-若吞吐在达到参考大小前下降，线性拟合斜率会降低得分。可用
+若吞吐在达到参考大小前下降，线性拟合斜率会降低得分；
+小于 512 KiB 的样本会降权。可用
 .BR \-\-ref
 或
 .IR LRM_BWTEST_REF_BYTES

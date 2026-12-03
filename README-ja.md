@@ -17,7 +17,7 @@ lrm bwsel
 投入されます。
 
 帯域テストは既定で [getbar](https://github.com/lenik/getbar) を
-`-c -d2 -p1 -w3 -s30m -i.1 -q` で使用します。詳細は `lrm(1)` を参照。
+`-c -d2 -p1 -w5 -s8m -i.1 -q` で使用します。詳細は `lrm(1)` を参照。
 
 ## リポジトリ構成
 

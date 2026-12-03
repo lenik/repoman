@@ -16,7 +16,7 @@ lrm bwsel
 发行版族（Debian、RPM 或 Arch）写入内置默认镜像。
 
 带宽测试默认使用 [getbar](https://github.com/lenik/getbar)，参数为
-`-c -d2 -p1 -w3 -s30m -i.1 -q`。完整命令说明与评分算法见 `lrm(1)`。
+`-c -d2 -p1 -w5 -s8m -i.1 -q`。完整命令说明与评分算法见 `lrm(1)`。
 
 ## 仓库结构
 

@@ -98,7 +98,8 @@ RPM 套用選項（預設僅 BaseOS）：
 使用
 .BR getbar (1)
 並行從各鏡像下載中繼資料檔案並依得分排序。預設對探測 URL 執行
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"。
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
+（Debian 改測 Packages.gz 等數 MiB 物件）。
 得分依 3 MiB 參考檔案的等效位元組/秒計算：
 .RI ref / ( offset + ref/bps ) ，
 連線延遲對快鏡像影響更大，對慢速傳輸本身影響較小。

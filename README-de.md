@@ -16,7 +16,7 @@ Spiegeldefinitionen liegen unter `$XDG_CONFIG_HOME/repoman/lrm/`. Beim ersten La
 werden Standardspiegel für die erkannte Familie (Debian, RPM oder Arch) angelegt.
 
 Bandbreitentests nutzen standardmäßig [getbar](https://github.com/lenik/getbar) mit
-`-c -d2 -p1 -w3 -s30m -i.1 -q`. Details in `lrm(1)`.
+`-c -d2 -p1 -w5 -s8m -i.1 -q`. Details in `lrm(1)`.
 
 ## Repository-Aufbau
 

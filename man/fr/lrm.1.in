@@ -105,7 +105,7 @@ Ping chaque hôte miroir en parallèle et trie par latence et perte de paquets
 Télécharge un fichier de métadonnées depuis chaque miroir en parallèle avec
 .BR getbar (1)
 et affiche les miroirs triés par score. Chaque test exécute
-.RB getbar " -c -d2 -p1 -w3 -s30m -i.1 -q"
+.RB getbar " -c -d2 -p1 -w5 -s8m -i.1 -q"
 sur l'URL de sonde.
 Le score est le débit effectif en octets/s pour un fichier de référence de 3 Mio :
 .RI ref / ( offset + ref/bps ) ;

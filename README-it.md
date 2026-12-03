@@ -16,7 +16,7 @@ Le definizioni dei mirror sono in `$XDG_CONFIG_HOME/repoman/lrm/`. Al primo avvi
 vengono creati mirror predefiniti per la famiglia rilevata (Debian, RPM o Arch).
 
 I test di banda usano [getbar](https://github.com/lenik/getbar) con
-`-c -d2 -p1 -w3 -s30m -i.1 -q` per default. Dettagli in `lrm(1)`.
+`-c -d2 -p1 -w5 -s8m -i.1 -q` per default. Dettagli in `lrm(1)`.
 
 ## Struttura del repository
 

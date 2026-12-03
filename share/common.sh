@@ -15,9 +15,17 @@ HEALTH_FILE=""
 PREFERRED_FILE=""
 DISTRO_FAMILY=""
 GETBAR="${GETBAR:-getbar}"
-GETBAR_OPTS="${GETBAR_OPTS:--c -d2 -p1 -w3 -s30m -i.1 -q}"
+# Cap each probe at 8 MiB / 5s so ranking reflects sustained throughput, not TTFB burst.
+GETBAR_OPTS="${GETBAR_OPTS:--c -d2 -p1 -w5 -s8m -i.1 -q}"
 # Reference download size for scoring: effective B/s = ref / (offset + ref/bps).
 BWTEST_REF_BYTES="${BWTEST_REF_BYTES:-3000000}"
+# Minimum sample before trusting measured bps (small files finish inside TCP slow-start).
+BWTEST_MIN_SAMPLE_BYTES="${BWTEST_MIN_SAMPLE_BYTES:-524288}"
+
+# Backends may override with a multi-MiB object; default is the metadata probe URL.
+mirror_bw_probe_url() {
+    mirror_probe_url "$1"
+}
 
 # Logging levels (set VERBOSE via -v / -vv / ...):
 #   0  normal progress and warnings
@@ -580,7 +588,9 @@ format_bps() {
 }
 
 _bw_score_from_output() {
-    awk -v alias="$1" -v url="$2" -v ref="${BWTEST_REF_BYTES:-3000000}" '
+    awk -v alias="$1" -v url="$2" \
+        -v ref="${BWTEST_REF_BYTES:-3000000}" \
+        -v min_sample="${BWTEST_MIN_SAMPLE_BYTES:-524288}" '
     function is_count_line(line,    f) {
         return (split(line, f, " ") == 4 && f[2] + 0 > 0 && f[4] + 0 > 0)
     }
@@ -642,6 +652,15 @@ _bw_score_from_output() {
             }
         }
 
+        # Tiny probes finish inside TCP slow-start / CDN edge bursts and inflate bps.
+        if (min_sample > 0 && size < min_sample) {
+            factor = size / min_sample
+            if (factor < 0.25) {
+                factor = 0.25
+            }
+            score *= factor
+        }
+
         if (score < 0) {
             score = 0
         }
@@ -656,7 +675,7 @@ _bw_mirror_worker() {
     local outdir="$4"
     local test_url getbar_out score_line
 
-    test_url="$(mirror_probe_url "$url")"
+    test_url="$(mirror_bw_probe_url "$url")"
     vlog "bandwidth test $alias ($test_url)"
     vlog3 "getbar $GETBAR $GETBAR_OPTS $test_url"
 
